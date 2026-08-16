@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>سياسة الخصوصية - Arcadia</title>
+
+    <meta
+        name="description"
+        content="سياسة الخصوصية لتطبيق Arcadia"
+    >
+
+    <script>
+        // Runs before first paint so the correct language is visible immediately.
+        (function () {
+            var stored = null;
+
+            try {
+                stored = localStorage.getItem('arcadia-privacy-lang');
+            } catch (error) {
+                stored = null;
+            }
+
+            var fromHash =
+                location.hash === '#english' ? 'en' :
+                location.hash === '#arabic' ? 'ar' :
+                null;
+
+            var fromBrowser =
+                (navigator.language || 'ar').toLowerCase().indexOf('ar') === 0
+                    ? 'ar'
+                    : 'en';
+
+            var lang =
+                fromHash ||
+                (stored === 'ar' || stored === 'en' ? stored : fromBrowser);
+
+            var root = document.documentElement;
+
+            root.setAttribute('data-lang', lang);
+            root.setAttribute('lang', lang);
+            root.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+        })();
+    </script>
+
+    <style>
+        :root {
+            --background: #060F16;
+            --card: #0D1B24;
+            --card-border: #1D3442;
+            --primary: #479AB8;
+            --text: #F4F7F9;
+            --muted: #AEBCC5;
+            --link: #69C5E8;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+        }
+
+        /* Without JS no data-lang is set, so both languages stay readable. */
+        html[data-lang="ar"] #english,
+        html[data-lang="ar"] .lang-en,
+        html[data-lang="en"] #arabic,
+        html[data-lang="en"] .lang-ar {
+            display: none;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: var(--background);
+            color: var(--text);
+            font-family:
+                -apple-system,
+                BlinkMacSystemFont,
+                "Segoe UI",
+                Roboto,
+                Arial,
+                sans-serif;
+            line-height: 1.8;
+        }
+
+        .container {
+            width: min(100% - 32px, 1000px);
+            margin: 40px auto;
+        }
+
+        .header {
+            text-align: center;
+            padding: 40px 20px;
+            margin-bottom: 24px;
+        }
+
+        .logo {
+            width: 90px;
+            height: 90px;
+            border-radius: 20px;
+            object-fit: cover;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            margin: 0;
+            color: var(--primary);
+            font-size: 34px;
+        }
+
+        .subtitle {
+            color: var(--muted);
+            margin-top: 8px;
+        }
+
+        .language-switch {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin: 20px 0 30px;
+        }
+
+        .language-switch a {
+            padding: 8px 18px;
+            border: 1px solid var(--card-border);
+            border-radius: 8px;
+            color: var(--link);
+            text-decoration: none;
+            transition: background 0.15s ease, color 0.15s ease;
+        }
+
+        .language-switch a:hover {
+            background: var(--card);
+        }
+
+        .language-switch a[aria-current="true"] {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: var(--background);
+            font-weight: 600;
+        }
+
+        .language-switch a:focus-visible,
+        a:focus-visible {
+            outline: 2px solid var(--link);
+            outline-offset: 3px;
+        }
+
+        .header .lang-ar,
+        .header .lang-en {
+            display: block;
+        }
+
+        section {
+            background: var(--card);
+            border: 1px solid var(--card-border);
+            border-radius: 14px;
+            padding: 28px;
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            color: var(--primary);
+            margin-top: 0;
+            font-size: 24px;
+        }
+
+        h3 {
+            color: var(--text);
+            font-size: 19px;
+        }
+
+        p,
+        li {
+            color: var(--muted);
+        }
+
+        ul {
+            padding-right: 24px;
+        }
+
+        .ltr {
+            direction: ltr;
+            text-align: left;
+        }
+
+        .ltr ul {
+            padding-left: 24px;
+            padding-right: 0;
+        }
+
+        a {
+            color: var(--link);
+        }
+
+        .contact {
+            text-align: center;
+        }
+
+        .email {
+            direction: ltr;
+            unicode-bidi: embed;
+            display: inline-block;
+            color: var(--link);
+        }
+
+        footer {
+            text-align: center;
+            color: var(--muted);
+            padding: 30px 10px;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                width: min(100% - 20px, 1000px);
+                margin: 20px auto;
+            }
+
+            section {
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 28px;
+            }
+
+            h2 {
+                font-size: 21px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- ========================= -->
+    <!-- HEADER -->
+    <!-- ========================= -->
+
+    <header class="header">
+        <!--
+        يمكنك إضافة شعار التطبيق هنا إذا أردت:
+        <img src="https://your-domain.com/arcadia-icon.png"
+             alt="Arcadia Logo"
+             class="logo">
+        -->
+
+        <h1>
+            <span class="lang-ar" lang="ar">سياسة الخصوصية</span>
+            <span class="lang-en" lang="en">Privacy Policy</span>
+        </h1>
+
+        <p class="subtitle">
+            <span class="lang-ar" lang="ar">تطبيق Arcadia</span>
+            <span class="lang-en" lang="en">Arcadia App</span>
+        </p>
+
+        <p class="subtitle">
+            <span class="lang-ar" lang="ar">
+                آخر تحديث:
+                <time datetime="2026-08-16">16 أغسطس 2026</time>
+            </span>
+
+            <span class="lang-en" lang="en">
+                Last updated:
+                <time datetime="2026-08-16">August 16, 2026</time>
+            </span>
+        </p>
+    </header>
+
+
+    <nav class="language-switch" aria-label="Language / اللغة">
+        <a
+            href="#arabic"
+            data-lang="ar"
+            hreflang="ar"
+            lang="ar"
+        >
+            العربية
+        </a>
+
+        <a
+            href="#english"
+            data-lang="en"
+            hreflang="en"
+            lang="en"
+        >
+            English
+        </a>
+    </nav>
+
+
+    <!-- ===================================================== -->
+    <!-- ===================== ARABIC ======================== -->
+    <!-- ===================================================== -->
+
+    <div
+        id="arabic"
+        lang="ar"
+        dir="rtl"
+    >
+
+        <section>
+            <h2>1. مقدمة</h2>
+
+            <p>
+                مرحبًا بك في Arcadia.
+                نحن نحترم خصوصيتك ونلتزم بحماية المعلومات الشخصية
+                التي يتم جمعها واستخدامها من خلال تطبيق Arcadia.
+            </p>
+
+            <p>
+                توضح سياسة الخصوصية هذه كيفية جمع معلوماتك واستخدامها
+                وتخزينها وحمايتها ومشاركتها عند استخدام تطبيق Arcadia
+                والخدمات المرتبطة به.
+            </p>
+
+            <p>
+                باستخدامك للتطبيق، فإنك تقر بأنك قرأت سياسة الخصوصية
+                هذه وفهمتها.
+            </p>
+        </section>
+
+
+        <section>
+            <h2>2. المعلومات التي نجمعها</h2>
+
+            <p>
+                قد يجمع Arcadia بعض المعلومات اللازمة لتوفير وظائف
+                التطبيق وتحسين الخدمة، وتشمل، حسب الميزات التي تستخدمها:
+            </p>
+
+            <h3>معلومات الحساب</h3>
+
+            <ul>
+                <li>الاسم.</li>
+                <li>رقم الهاتف.</li>
+                <li>عنوان البريد الإلكتروني عند استخدامه لإنشاء الحساب أو المصادقة.</li>
+                <li>بيانات المصادقة وتسجيل الدخول.</li>
+            </ul>
+
+
+            <h3>معلومات طلبات الصيانة والخدمات</h3>
+
+            <ul>
+                <li>معلومات الجهاز الذي يتم تقديمه للصيانة.</li>
+                <li>وصف المشكلة أو الخدمة المطلوبة.</li>
+                <li>نوع الخدمة وطريقة التسليم أو الاستلام.</li>
+                <li>معلومات مرتبطة بحالة طلب الصيانة.</li>
+                <li>المعلومات التي تختار تقديمها عند إرسال طلب خدمة.</li>
+            </ul>
+
+
+            <h3>معلومات الموقع</h3>
+
+            <p>
+                قد يطلب التطبيق الوصول إلى موقع جهازك عند استخدام
+                الميزات التي تحتاج إلى تحديد الموقع، مثل تحديد موقع
+                المستخدم أو اختيار موقع مناسب للخدمة.
+            </p>
+
+            <p>
+                يتم استخدام بيانات الموقع فقط عندما تكون ضرورية
+                للميزة التي تستخدمها، وبناءً على الأذونات التي تمنحها
+                لنظام التشغيل.
+            </p>
+
+
+            <h3>معلومات الجهاز والتشخيص</h3>
+
+            <p>
+                قد يتم جمع بعض المعلومات التقنية والتشخيصية عند
+                استخدام التطبيق، مثل نوع الجهاز ونظام التشغيل وإصدار
+                التطبيق ومعلومات الأعطال والأخطاء التقنية.
+            </p>
+
+            <p>
+                نستخدم خدمات مثل Firebase Crashlytics وSentry للمساعدة
+                في اكتشاف الأخطاء وتحليل الأعطال وتحسين استقرار التطبيق.
+            </p>
+        </section>
+
+
+        <section>
+            <h2>3. كيفية استخدام المعلومات</h2>
+
+            <p>
+                قد نستخدم المعلومات التي يتم جمعها للأغراض التالية:
+            </p>
+
+            <ul>
+                <li>إنشاء وإدارة حساب المستخدم.</li>
+                <li>تسجيل الدخول والتحقق من هوية المستخدم.</li>
+                <li>معالجة طلبات الصيانة والخدمات.</li>
+                <li>عرض حالة طلب الصيانة وتتبع مراحل الخدمة.</li>
+                <li>التواصل مع المستخدم بشأن طلباته.</li>
+                <li>إرسال الإشعارات المتعلقة بالخدمات أو الحساب.</li>
+                <li>توفير الميزات التي تعتمد على الموقع الجغرافي.</li>
+                <li>اكتشاف الأخطاء والمشاكل التقنية وإصلاحها.</li>
+                <li>تحسين أداء التطبيق وتجربة المستخدم.</li>
+                <li>حماية التطبيق من إساءة الاستخدام أو النشاط غير المصرح به.</li>
+                <li>الامتثال للالتزامات القانونية عند الحاجة.</li>
+            </ul>
+        </section>
+
+
+        <section>
+            <h2>4. الإشعارات</h2>
+
+            <p>
+                قد يطلب Arcadia إذن إرسال الإشعارات إلى جهازك.
+                يمكن استخدام الإشعارات لإبلاغك بتحديثات مهمة متعلقة
+                بالحساب أو طلبات الصيانة أو حالة الخدمة.
+            </p>
+
+            <p>
+                يمكنك إيقاف الإشعارات أو إدارتها من إعدادات جهازك.
+            </p>
+        </section>
+
+
+        <section>
+            <h2>5. خدمات الطرف الثالث</h2>
+
+            <p>
+                قد يستخدم Arcadia خدمات من أطراف ثالثة لتوفير وظائف
+                معينة أو لتحسين الأمان والأداء والاستقرار.
+            </p>
+
+            <h3>Firebase</h3>
+
+            <p>
+                قد نستخدم خدمات Firebase، بما في ذلك Firebase Crashlytics،
+                للمساعدة في اكتشاف الأعطال وتحليل المشاكل التقنية.
+            </p>
+
+            <h3>Sentry</h3>
+
+            <p>
+                قد نستخدم Sentry لمراقبة الأخطاء والأعطال التقنية
+                وتحسين استقرار التطبيق.
+            </p>
+
+            <p>
+                قد تقوم هذه الخدمات بمعالجة بعض المعلومات التقنية
+                وفقًا لسياسات الخصوصية الخاصة بها.
+            </p>
+        </section>
+
+
+        <section>
+            <h2>6. مشاركة المعلومات</h2>
+
+            <p>
+                لا نبيع معلوماتك الشخصية ولا نؤجرها لأطراف أخرى.
+            </p>
+
+            <p>
+                قد تتم مشاركة المعلومات فقط عندما يكون ذلك ضروريًا
+                لتوفير الخدمة أو تشغيل التطبيق أو حماية المستخدمين
+                أو الامتثال للقانون.
+            </p>
+
+            <p>
+                قد يشمل ذلك مزودي الخدمات التقنية الذين يساعدوننا
+                في تشغيل التطبيق أو الخدمات المرتبطة به.
+            </p>
+        </section>
+
+
+        <section>
+            <h2>7. تخزين وحماية البيانات</h2>
+
+            <p>
+                نتخذ إجراءات تقنية وتنظيمية معقولة للمساعدة في حماية
+                المعلومات من الوصول غير المصرح به أو التغيير أو الكشف
+                أو الإتلاف.
+            </p>
+
+            <p>
+                يتم تخزين بعض بيانات المصادقة محليًا على الجهاز باستخدام
+                آليات التخزين الآمن المتاحة للنظام.
+            </p>
+
+            <p>
+                ومع ذلك، لا يمكن ضمان أن تكون أي طريقة لنقل البيانات
+                أو تخزينها آمنة بنسبة 100%.
+            </p>
+        </section>
+
+
+        <section>
+            <h2>8. الاحتفاظ بالبيانات</h2>
+
+            <p>
+                نحتفظ بالمعلومات الشخصية فقط للفترة اللازمة للأغراض
+                الموضحة في سياسة الخصوصية هذه، أو للفترة المطلوبة
+                للامتثال للالتزامات القانونية أو حل النزاعات أو
+                تطبيق الاتفاقيات.
+            </p>
+        </section>
+
+
+        <section>
+            <h2>9. حذف الحساب والبيانات</h2>
+
+            <p>
+                يمكنك طلب حذف حسابك والبيانات الشخصية المرتبطة به
+                من خلال التواصل معنا.
+            </p>
+
+            <p>
+                لمعالجة طلب الحذف، قد نحتاج إلى التحقق من هويتك
+                للتأكد من أن الطلب صادر عن صاحب الحساب.
+            </p>
+
+            <p>
+                قد نحتفظ ببعض المعلومات عندما يكون ذلك مطلوبًا
+                بموجب القانون أو لأغراض أمنية أو محاسبية أو لمنع
+                الاحتيال وإساءة الاستخدام.
+            </p>
+        </section>
+
+
+        <section>
+            <h2>10. خصوصية الأطفال</h2>
+
+            <p>
+                لا يستهدف Arcadia الأطفال الذين تقل أعمارهم عن السن
+                القانوني المطبق في بلد المستخدم.
+            </p>
+
+            <p>
+                لا نجمع عن قصد معلومات شخصية من الأطفال دون الحصول
+                على الموافقات المطلوبة قانونيًا.
+            </p>
+        </section>
+
+
+        <section>
+            <h2>11. الروابط والخدمات الخارجية</h2>
+
+            <p>
+                قد يحتوي التطبيق على روابط أو وظائف تتصل بخدمات
+                أو مواقع خارجية.
+            </p>
+
+            <p>
+                لا نتحمل مسؤولية ممارسات الخصوصية أو محتوى هذه
+                الخدمات الخارجية، وننصحك بمراجعة سياسات الخصوصية
+                الخاصة بها.
+            </p>
+        </section>
+
+
+        <section>
+            <h2>12. التغييرات على سياسة الخصوصية</h2>
+
+            <p>
+                قد نقوم بتحديث سياسة الخصوصية هذه من وقت لآخر.
+                عند إجراء تغييرات مهمة، قد يتم تحديث تاريخ "آخر تحديث"
+                الموجود في أعلى هذه الصفحة.
+            </p>
+
+            <p>
+                ننصحك بمراجعة هذه الصفحة بشكل دوري لمعرفة أي تغييرات.
+            </p>
+        </section>
+
+
+        <section class="contact">
+            <h2>13. التواصل معنا</h2>
+
+            <p>
+                إذا كانت لديك أي أسئلة أو طلبات تتعلق بسياسة الخصوصية
+                أو بياناتك الشخصية، يمكنك التواصل معنا عبر:
+            </p>
+
+            <p>
+                <a
+                    class="email"
+                    href="mailto:Arcadiaprime700@gmail.com"
+                >
+                    Arcadiaprime700@gmail.com
+                </a>
+            </p>
+        </section>
+
+    </div>
+
+
+    <!-- ===================================================== -->
+    <!-- ===================== ENGLISH ======================= -->
+    <!-- ===================================================== -->
+
+    <div
+        id="english"
+        class="ltr"
+        lang="en"
+        dir="ltr"
+    >
+
+        <section>
+            <h2>1. Introduction</h2>
+
+            <p>
+                Welcome to Arcadia.
+                We respect your privacy and are committed to protecting
+                the personal information collected and used through
+                the Arcadia application.
+            </p>
+
+            <p>
+                This Privacy Policy explains how Arcadia collects,
+                uses, stores, protects, and shares information when
+                you use the Arcadia application and related services.
+            </p>
+
+            <p>
+                By using the application, you acknowledge that you
+                have read and understood this Privacy Policy.
+            </p>
+        </section>
+
+
+        <section>
+            <h2>2. Information We Collect</h2>
+
+            <p>
+                Arcadia may collect information necessary to provide
+                application functionality and improve our services.
+                Depending on the features you use, this may include:
+            </p>
+
+            <h3>Account Information</h3>
+
+            <ul>
+                <li>Name.</li>
+                <li>Phone number.</li>
+                <li>Email address when used for account creation or authentication.</li>
+                <li>Authentication and login information.</li>
+            </ul>
+
+
+            <h3>Service and Repair Information</h3>
+
+            <ul>
+                <li>Information about the device submitted for service.</li>
+                <li>Description of the requested repair or service.</li>
+                <li>Service type and delivery or pickup method.</li>
+                <li>Information related to the status of a service request.</li>
+                <li>Information that you voluntarily provide when submitting a service request.</li>
+            </ul>
+
+
+            <h3>Location Information</h3>
+
+            <p>
+                The application may request access to your device's
+                location when you use features that require location
+                information, such as determining your location or
+                selecting an appropriate service location.
+            </p>
+
+            <p>
+                Location information is used only when necessary
+                for the feature you are using and based on the
+                permissions granted through your device's operating system.
+            </p>
+
+
+            <h3>Device and Diagnostic Information</h3>
+
+            <p>
+                Certain technical and diagnostic information may be
+                collected while using the application, such as device
+                type, operating system, application version, crash
+                information, and technical error information.
+            </p>
+
+            <p>
+                We may use services such as Firebase Crashlytics and
+                Sentry to help identify errors, analyze crashes, and
+                improve application stability.
+            </p>
+        </section>
+
+
+        <section>
+            <h2>3. How We Use Information</h2>
+
+            <p>
+                Information we collect may be used for the following purposes:
+            </p>
+
+            <ul>
+                <li>Creating and managing user accounts.</li>
+                <li>Authentication and account verification.</li>
+                <li>Processing service and repair requests.</li>
+                <li>Displaying service status and tracking service progress.</li>
+                <li>Communicating with users about their requests.</li>
+                <li>Sending service and account-related notifications.</li>
+                <li>Providing location-based features.</li>
+                <li>Identifying and resolving technical problems.</li>
+                <li>Improving application performance and user experience.</li>
+                <li>Protecting the application against unauthorized or abusive activity.</li>
+                <li>Complying with applicable legal obligations.</li>
+            </ul>
+        </section>
+
+
+        <section>
+            <h2>4. Notifications</h2>
+
+            <p>
+                Arcadia may request permission to send notifications
+                to your device.
+            </p>
+
+            <p>
+                Notifications may be used to provide important updates
+                regarding your account, service requests, or service status.
+            </p>
+
+            <p>
+                You can disable or manage notifications through your
+                device settings.
+            </p>
+        </section>
+
+
+        <section>
+            <h2>5. Third-Party Services</h2>
+
+            <p>
+                Arcadia may use third-party services to provide certain
+                functionality or improve security, performance, and stability.
+            </p>
+
+            <h3>Firebase</h3>
+
+            <p>
+                We may use Firebase services, including Firebase Crashlytics,
+                to help detect crashes and analyze technical problems.
+            </p>
+
+            <h3>Sentry</h3>
+
+            <p>
+                We may use Sentry to monitor technical errors and crashes
+                and improve application stability.
+            </p>
+
+            <p>
+                These services may process certain technical information
+                according to their respective privacy policies.
+            </p>
+        </section>
+
+
+        <section>
+            <h2>6. Sharing of Information</h2>
+
+            <p>
+                We do not sell or rent your personal information to third parties.
+            </p>
+
+            <p>
+                Information may only be shared when necessary to provide
+                the service, operate the application, protect users, or
+                comply with applicable law.
+            </p>
+
+            <p>
+                This may include technical service providers that help
+                us operate the application or related services.
+            </p>
+        </section>
+
+
+        <section>
+            <h2>7. Data Storage and Security</h2>
+
+            <p>
+                We use reasonable technical and organizational measures
+                designed to help protect information against unauthorized
+                access, alteration, disclosure, or destruction.
+            </p>
+
+            <p>
+                Some authentication information may be stored locally
+                on your device using secure storage mechanisms provided
+                by the operating system.
+            </p>
+
+            <p>
+                However, no method of transmission or storage can be
+                guaranteed to be completely secure.
+            </p>
+        </section>
+
+
+        <section>
+            <h2>8. Data Retention</h2>
+
+            <p>
+                We retain personal information only for as long as
+                reasonably necessary for the purposes described in this
+                Privacy Policy, or as required to comply with legal
+                obligations, resolve disputes, or enforce agreements.
+            </p>
+        </section>
+
+
+        <section>
+            <h2>9. Account and Data Deletion</h2>
+
+            <p>
+                You may request deletion of your account and associated
+                personal information by contacting us.
+            </p>
+
+            <p>
+                We may need to verify your identity before processing
+                a deletion request to ensure that the request was made
+                by the account owner.
+            </p>
+
+            <p>
+                We may retain certain information where required by law
+                or where necessary for security, accounting, fraud
+                prevention, or abuse prevention purposes.
+            </p>
+        </section>
+
+
+        <section>
+            <h2>10. Children's Privacy</h2>
+
+            <p>
+                Arcadia is not directed toward children below the
+                applicable legal age in the user's country.
+            </p>
+
+            <p>
+                We do not knowingly collect personal information from
+                children without legally required consent.
+            </p>
+        </section>
+
+
+        <section>
+            <h2>11. External Links and Services</h2>
+
+            <p>
+                The application may contain links or functionality that
+                connects to external websites or services.
+            </p>
+
+            <p>
+                We are not responsible for the privacy practices or
+                content of external services. We recommend reviewing
+                their respective privacy policies.
+            </p>
+        </section>
+
+
+        <section>
+            <h2>12. Changes to This Privacy Policy</h2>
+
+            <p>
+                We may update this Privacy Policy from time to time.
+                When material changes are made, the "Last Updated" date
+                at the top of this page may be updated.
+            </p>
+
+            <p>
+                We recommend reviewing this page periodically for
+                changes.
+            </p>
+        </section>
+
+
+        <section class="contact">
+            <h2>13. Contact Us</h2>
+
+            <p>
+                If you have any questions or requests regarding this
+                Privacy Policy or your personal information, you can
+                contact us at:
+            </p>
+
+            <p>
+                <a
+                    class="email"
+                    href="mailto:Arcadiaprime700@gmail.com"
+                >
+                    Arcadiaprime700@gmail.com
+                </a>
+            </p>
+        </section>
+
+    </div>
+
+
+    <footer>
+        © 2026 Arcadia. All rights reserved.
+    </footer>
+
+</div>
+
+<script>
+    (function () {
+        var STORAGE_KEY = 'arcadia-privacy-lang';
+
+        var TITLES = {
+            ar: 'سياسة الخصوصية - Arcadia',
+            en: 'Privacy Policy - Arcadia'
+        };
+
+        var root = document.documentElement;
+        var switches = document.querySelectorAll('.language-switch a[data-lang]');
+
+        function applyLang(lang, options) {
+            var settings = options || {};
+
+            root.setAttribute('data-lang', lang);
+            root.setAttribute('lang', lang);
+            root.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+            document.title = TITLES[lang];
+
+            for (var i = 0; i < switches.length; i++) {
+                var isActive = switches[i].getAttribute('data-lang') === lang;
+
+                if (isActive) {
+                    switches[i].setAttribute('aria-current', 'true');
+                } else {
+                    switches[i].removeAttribute('aria-current');
+                }
+            }
+
+            if (settings.persist) {
+                try {
+                    localStorage.setItem(STORAGE_KEY, lang);
+                } catch (error) {
+                    // Storage can be unavailable in private mode; the switch still works.
+                }
+            }
+        }
+
+        for (var i = 0; i < switches.length; i++) {
+            switches[i].addEventListener('click', function (event) {
+                event.preventDefault();
+
+                var lang = this.getAttribute('data-lang');
+
+                applyLang(lang, { persist: true });
+
+                if (history.replaceState) {
+                    history.replaceState(null, '', lang === 'ar' ? '#arabic' : '#english');
+                }
+
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+        }
+
+        window.addEventListener('hashchange', function () {
+            if (location.hash === '#arabic') {
+                applyLang('ar', { persist: true });
+            } else if (location.hash === '#english') {
+                applyLang('en', { persist: true });
+            }
+        });
+
+        applyLang(root.getAttribute('data-lang') === 'en' ? 'en' : 'ar');
+    })();
+</script>
+
+</body>
+</html>
