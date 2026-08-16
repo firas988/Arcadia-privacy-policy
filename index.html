@@ -25,22 +25,26 @@
             var fromHash =
                 location.hash === '#english' ? 'en' :
                 location.hash === '#arabic' ? 'ar' :
+                location.hash === '#hebrew' ? 'he' :
                 null;
 
+            var browserLanguage = (navigator.language || 'ar').toLowerCase();
             var fromBrowser =
-                (navigator.language || 'ar').toLowerCase().indexOf('ar') === 0
-                    ? 'ar'
-                    : 'en';
+                browserLanguage.indexOf('ar') === 0 ? 'ar' :
+                browserLanguage.indexOf('he') === 0 ? 'he' :
+                'en';
 
             var lang =
                 fromHash ||
-                (stored === 'ar' || stored === 'en' ? stored : fromBrowser);
+                (stored === 'ar' || stored === 'en' || stored === 'he'
+                    ? stored
+                    : fromBrowser);
 
             var root = document.documentElement;
 
             root.setAttribute('data-lang', lang);
             root.setAttribute('lang', lang);
-            root.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+            root.setAttribute('dir', lang === 'ar' || lang === 'he' ? 'rtl' : 'ltr');
         })();
     </script>
 
@@ -69,11 +73,19 @@
             }
         }
 
-        /* Without JS no data-lang is set, so both languages stay readable. */
+        /* Without JS no data-lang is set, so all languages stay readable. */
         html[data-lang="ar"] #english,
+        html[data-lang="ar"] #hebrew,
         html[data-lang="ar"] .lang-en,
+        html[data-lang="ar"] .lang-he,
         html[data-lang="en"] #arabic,
-        html[data-lang="en"] .lang-ar {
+        html[data-lang="en"] #hebrew,
+        html[data-lang="en"] .lang-ar,
+        html[data-lang="en"] .lang-he,
+        html[data-lang="he"] #arabic,
+        html[data-lang="he"] #english,
+        html[data-lang="he"] .lang-ar,
+        html[data-lang="he"] .lang-en {
             display: none;
         }
 
@@ -156,7 +168,8 @@
         }
 
         .header .lang-ar,
-        .header .lang-en {
+        .header .lang-en,
+        .header .lang-he {
             display: block;
         }
 
@@ -259,11 +272,13 @@
         <h1>
             <span class="lang-ar" lang="ar">سياسة الخصوصية</span>
             <span class="lang-en" lang="en">Privacy Policy</span>
+            <span class="lang-he" lang="he">מדיניות פרטיות</span>
         </h1>
 
         <p class="subtitle">
             <span class="lang-ar" lang="ar">تطبيق Arcadia</span>
             <span class="lang-en" lang="en">Arcadia App</span>
+            <span class="lang-he" lang="he">אפליקציית Arcadia</span>
         </p>
 
         <p class="subtitle">
@@ -276,11 +291,16 @@
                 Last updated:
                 <time datetime="2026-08-16">August 16, 2026</time>
             </span>
+
+            <span class="lang-he" lang="he">
+                עדכון אחרון:
+                <time datetime="2026-08-16">16 באוגוסט 2026</time>
+            </span>
         </p>
     </header>
 
 
-    <nav class="language-switch" aria-label="Language / اللغة">
+    <nav class="language-switch" aria-label="Language / اللغة / שפה">
         <a
             href="#arabic"
             data-lang="ar"
@@ -297,6 +317,15 @@
             lang="en"
         >
             English
+        </a>
+
+        <a
+            href="#hebrew"
+            data-lang="he"
+            hreflang="he"
+            lang="he"
+        >
+            עברית
         </a>
     </nav>
 
@@ -914,8 +943,230 @@
     </div>
 
 
+    <!-- ===================================================== -->
+    <!-- ====================== HEBREW ======================= -->
+    <!-- ===================================================== -->
+
+    <div
+        id="hebrew"
+        lang="he"
+        dir="rtl"
+    >
+        <section>
+            <h2>1. מבוא</h2>
+            <p>
+                ברוכים הבאים ל-Arcadia. אנו מכבדים את פרטיותכם ומחויבים
+                להגן על המידע האישי שנאסף ונעשה בו שימוש באמצעות אפליקציית Arcadia.
+            </p>
+            <p>
+                מדיניות פרטיות זו מסבירה כיצד Arcadia אוספת, משתמשת, מאחסנת,
+                מגינה ומשתפת מידע בעת השימוש באפליקציית Arcadia ובשירותים הקשורים אליה.
+            </p>
+            <p>
+                השימוש באפליקציה מהווה אישור לכך שקראתם והבנתם מדיניות פרטיות זו.
+            </p>
+        </section>
+
+        <section>
+            <h2>2. מידע שאנו אוספים</h2>
+            <p>
+                Arcadia עשויה לאסוף מידע הנחוץ להפעלת האפליקציה ולשיפור שירותינו.
+                בהתאם לתכונות שבהן תשתמשו, מידע זה עשוי לכלול:
+            </p>
+
+            <h3>פרטי חשבון</h3>
+            <ul>
+                <li>שם.</li>
+                <li>מספר טלפון.</li>
+                <li>כתובת דוא"ל, כאשר היא משמשת ליצירת חשבון או לאימות.</li>
+                <li>פרטי אימות והתחברות.</li>
+            </ul>
+
+            <h3>מידע על שירות ותיקון</h3>
+            <ul>
+                <li>מידע על המכשיר שנמסר לשירות.</li>
+                <li>תיאור התיקון או השירות המבוקש.</li>
+                <li>סוג השירות ואופן המסירה או האיסוף.</li>
+                <li>מידע הקשור למצב בקשת השירות.</li>
+                <li>מידע שתמסרו מרצונכם בעת שליחת בקשת שירות.</li>
+            </ul>
+
+            <h3>מידע על מיקום</h3>
+            <p>
+                האפליקציה עשויה לבקש גישה למיקום המכשיר בעת שימוש בתכונות
+                הדורשות מידע על מיקום, כגון זיהוי מיקומכם או בחירת נקודת שירות מתאימה.
+            </p>
+            <p>
+                מידע על מיקום משמש רק כאשר הוא נחוץ לתכונה שבה אתם משתמשים,
+                ובהתאם להרשאות שניתנו דרך מערכת ההפעלה של המכשיר.
+            </p>
+
+            <h3>מידע על המכשיר ואבחון תקלות</h3>
+            <p>
+                במהלך השימוש באפליקציה עשוי להיאסף מידע טכני ואבחוני מסוים,
+                כגון סוג המכשיר, מערכת ההפעלה, גרסת האפליקציה, מידע על קריסות
+                ומידע על שגיאות טכניות.
+            </p>
+            <p>
+                אנו עשויים להשתמש בשירותים כגון Firebase Crashlytics ו-Sentry
+                כדי לזהות שגיאות, לנתח קריסות ולשפר את יציבות האפליקציה.
+            </p>
+        </section>
+
+        <section>
+            <h2>3. כיצד אנו משתמשים במידע</h2>
+            <p>המידע שאנו אוספים עשוי לשמש למטרות הבאות:</p>
+            <ul>
+                <li>יצירה וניהול של חשבונות משתמשים.</li>
+                <li>אימות וזהות החשבון.</li>
+                <li>טיפול בבקשות שירות ותיקון.</li>
+                <li>הצגת מצב השירות ומעקב אחר התקדמותו.</li>
+                <li>תקשורת עם משתמשים בנוגע לבקשותיהם.</li>
+                <li>שליחת הודעות הקשורות לשירות ולחשבון.</li>
+                <li>אספקת תכונות מבוססות מיקום.</li>
+                <li>זיהוי ופתרון של בעיות טכניות.</li>
+                <li>שיפור ביצועי האפליקציה וחוויית המשתמש.</li>
+                <li>הגנה על האפליקציה מפני פעילות בלתי מורשית או פוגענית.</li>
+                <li>עמידה בחובות הדין החל.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>4. התראות</h2>
+            <p>Arcadia עשויה לבקש הרשאה לשלוח התראות למכשירכם.</p>
+            <p>
+                ההתראות עשויות לשמש למסירת עדכונים חשובים בנוגע לחשבון,
+                לבקשות שירות או למצב השירות.
+            </p>
+            <p>ניתן להשבית או לנהל את ההתראות דרך הגדרות המכשיר.</p>
+        </section>
+
+        <section>
+            <h2>5. שירותי צד שלישי</h2>
+            <p>
+                Arcadia עשויה להשתמש בשירותי צד שלישי כדי לספק תכונות מסוימות
+                או לשפר את האבטחה, הביצועים והיציבות.
+            </p>
+            <h3>Firebase</h3>
+            <p>
+                אנו עשויים להשתמש בשירותי Firebase, לרבות Firebase Crashlytics,
+                כדי לסייע בזיהוי קריסות ובניתוח בעיות טכניות.
+            </p>
+            <h3>Sentry</h3>
+            <p>
+                אנו עשויים להשתמש ב-Sentry כדי לנטר שגיאות טכניות וקריסות
+                ולשפר את יציבות האפליקציה.
+            </p>
+            <p>
+                שירותים אלה עשויים לעבד מידע טכני מסוים בהתאם למדיניות
+                הפרטיות שלהם.
+            </p>
+        </section>
+
+        <section>
+            <h2>6. שיתוף מידע</h2>
+            <p>איננו מוכרים או משכירים את המידע האישי שלכם לצדדים שלישיים.</p>
+            <p>
+                מידע ישותף רק כאשר הדבר נחוץ למתן השירות, להפעלת האפליקציה,
+                להגנה על משתמשים או לציות לדין החל.
+            </p>
+            <p>
+                הדבר עשוי לכלול ספקי שירותים טכניים המסייעים לנו להפעיל
+                את האפליקציה או שירותים הקשורים אליה.
+            </p>
+        </section>
+
+        <section>
+            <h2>7. אחסון מידע ואבטחה</h2>
+            <p>
+                אנו נוקטים אמצעים טכניים וארגוניים סבירים שנועדו לסייע
+                בהגנה על מידע מפני גישה, שינוי, חשיפה או השמדה בלתי מורשים.
+            </p>
+            <p>
+                חלק מפרטי האימות עשויים להישמר באופן מקומי במכשירכם באמצעות
+                מנגנוני אחסון מאובטחים שמספקת מערכת ההפעלה.
+            </p>
+            <p>עם זאת, לא ניתן להבטיח ששיטת העברה או אחסון כלשהי תהיה מאובטחת לחלוטין.</p>
+        </section>
+
+        <section>
+            <h2>8. שמירת מידע</h2>
+            <p>
+                אנו שומרים מידע אישי רק למשך הזמן הנחוץ באופן סביר למטרות
+                המתוארות במדיניות פרטיות זו, או כנדרש לצורך ציות לחובות משפטיות,
+                יישוב מחלוקות או אכיפת הסכמים.
+            </p>
+        </section>
+
+        <section>
+            <h2>9. מחיקת חשבון ומידע</h2>
+            <p>
+                ניתן לבקש למחוק את חשבונכם ואת המידע האישי המשויך אליו
+                באמצעות יצירת קשר עמנו.
+            </p>
+            <p>
+                ייתכן שנצטרך לאמת את זהותכם לפני טיפול בבקשת מחיקה,
+                כדי לוודא שהבקשה הוגשה על ידי בעל החשבון.
+            </p>
+            <p>
+                אנו עשויים לשמור מידע מסוים כאשר הדבר נדרש על פי דין או נחוץ
+                למטרות אבטחה, חשבונאות, מניעת הונאה או מניעת שימוש לרעה.
+            </p>
+        </section>
+
+        <section>
+            <h2>10. פרטיות ילדים</h2>
+            <p>
+                Arcadia אינה מיועדת לילדים מתחת לגיל החוקי החל במדינת המשתמש.
+            </p>
+            <p>
+                איננו אוספים ביודעין מידע אישי מילדים ללא הסכמה הנדרשת על פי דין.
+            </p>
+        </section>
+
+        <section>
+            <h2>11. קישורים ושירותים חיצוניים</h2>
+            <p>
+                האפליקציה עשויה לכלול קישורים או תכונות המתחברים לאתרים
+                או לשירותים חיצוניים.
+            </p>
+            <p>
+                איננו אחראים לנוהלי הפרטיות או לתוכן של שירותים חיצוניים.
+                אנו ממליצים לעיין במדיניות הפרטיות שלהם.
+            </p>
+        </section>
+
+        <section>
+            <h2>12. שינויים במדיניות פרטיות זו</h2>
+            <p>
+                אנו עשויים לעדכן מדיניות פרטיות זו מעת לעת. כאשר יבוצעו
+                שינויים מהותיים, ייתכן שיעודכן תאריך "העדכון האחרון" בראש עמוד זה.
+            </p>
+            <p>אנו ממליצים לעיין בעמוד זה מדי פעם כדי להתעדכן בשינויים.</p>
+        </section>
+
+        <section class="contact">
+            <h2>13. יצירת קשר</h2>
+            <p>
+                אם יש לכם שאלות או בקשות בנוגע למדיניות פרטיות זו או למידע
+                האישי שלכם, ניתן ליצור עמנו קשר בכתובת:
+            </p>
+            <p>
+                <a
+                    class="email"
+                    href="mailto:Arcadiaprime700@gmail.com"
+                >
+                    Arcadiaprime700@gmail.com
+                </a>
+            </p>
+        </section>
+    </div>
+
+
     <footer>
-        © 2026 Arcadia. All rights reserved.
+        <span class="lang-ar" lang="ar">© 2026 Arcadia. جميع الحقوق محفوظة.</span>
+        <span class="lang-en" lang="en">© 2026 Arcadia. All rights reserved.</span>
+        <span class="lang-he" lang="he">© 2026 Arcadia. כל הזכויות שמורות.</span>
     </footer>
 
 </div>
@@ -926,7 +1177,8 @@
 
         var TITLES = {
             ar: 'سياسة الخصوصية - Arcadia',
-            en: 'Privacy Policy - Arcadia'
+            en: 'Privacy Policy - Arcadia',
+            he: 'מדיניות פרטיות - Arcadia'
         };
 
         var root = document.documentElement;
@@ -937,7 +1189,7 @@
 
             root.setAttribute('data-lang', lang);
             root.setAttribute('lang', lang);
-            root.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+            root.setAttribute('dir', lang === 'ar' || lang === 'he' ? 'rtl' : 'ltr');
             document.title = TITLES[lang];
 
             for (var i = 0; i < switches.length; i++) {
@@ -968,7 +1220,13 @@
                 applyLang(lang, { persist: true });
 
                 if (history.replaceState) {
-                    history.replaceState(null, '', lang === 'ar' ? '#arabic' : '#english');
+                    var hashes = {
+                        ar: '#arabic',
+                        en: '#english',
+                        he: '#hebrew'
+                    };
+
+                    history.replaceState(null, '', hashes[lang]);
                 }
 
                 window.scrollTo({
@@ -983,10 +1241,13 @@
                 applyLang('ar', { persist: true });
             } else if (location.hash === '#english') {
                 applyLang('en', { persist: true });
+            } else if (location.hash === '#hebrew') {
+                applyLang('he', { persist: true });
             }
         });
 
-        applyLang(root.getAttribute('data-lang') === 'en' ? 'en' : 'ar');
+        var initialLang = root.getAttribute('data-lang');
+        applyLang(initialLang === 'en' || initialLang === 'he' ? initialLang : 'ar');
     })();
 </script>
 
