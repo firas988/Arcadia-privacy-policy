@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arcadia - Account Deletion</title>
+  <meta
+    name="description"
+    content="Request deletion of your Arcadia account and associated personal data."
+  >
+
+  <script>
+    (function () {
+      var savedLanguage;
+
+      try {
+        savedLanguage = localStorage.getItem("arcadia-deletion-language");
+      } catch (error) {
+        savedLanguage = null;
+      }
+
+      var hashLanguage =
+        location.hash === "#hebrew" ? "he" :
+        location.hash === "#arabic" ? "ar" :
+        location.hash === "#english" ? "en" :
+        null;
+      var browserLocale = (navigator.language || "en").toLowerCase();
+      var browserLanguage =
+        browserLocale.startsWith("ar") ? "ar" :
+        browserLocale.startsWith("he") ? "he" :
+        "en";
+      var language =
+        hashLanguage ||
+        (["ar", "en", "he"].includes(savedLanguage)
+          ? savedLanguage
+          : browserLanguage);
+
+      document.documentElement.dataset.language = language;
+      document.documentElement.lang = language;
+      document.documentElement.dir =
+        language === "ar" || language === "he" ? "rtl" : "ltr";
+    })();
+  </script>
+
+  <style>
+    :root {
+      --background: #060f16;
+      --surface: #0d1b24;
+      --border: #1d3442;
+      --primary: #479ab8;
+      --primary-light: #6fc7e7;
+      --text: #ffffff;
+      --muted: #b9c7cf;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      line-height: 1.7;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--text);
+    }
+
+    .container {
+      max-width: 900px;
+      margin: auto;
+      padding: 40px 20px;
+    }
+
+    .language-switcher {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 32px;
+    }
+
+    .language-switcher a {
+      min-width: 110px;
+      padding: 9px 18px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      color: var(--primary-light);
+      text-align: center;
+      text-decoration: none;
+      transition: background-color 150ms ease, color 150ms ease;
+    }
+
+    .language-switcher a:hover {
+      background: var(--surface);
+    }
+
+    .language-switcher a[aria-current="true"] {
+      border-color: var(--primary);
+      background: var(--primary);
+      color: var(--background);
+      font-weight: 700;
+    }
+
+    h1, h2 {
+      color: var(--primary);
+    }
+
+    .box {
+      background: var(--surface);
+      padding: 25px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin: 25px 0;
+    }
+
+    a {
+      color: var(--primary-light);
+    }
+
+    a:focus-visible {
+      outline: 3px solid var(--primary-light);
+      outline-offset: 3px;
+    }
+
+    p, li {
+      color: var(--muted);
+    }
+
+    .rtl {
+      direction: rtl;
+      text-align: right;
+    }
+
+    .ltr {
+      direction: ltr;
+      text-align: left;
+    }
+
+    html[data-language="en"] #arabic,
+    html[data-language="en"] #hebrew,
+    html[data-language="ar"] #english,
+    html[data-language="ar"] #hebrew,
+    html[data-language="he"] #english,
+    html[data-language="he"] #arabic {
+      display: none;
+    }
+
+    .email {
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+      overflow-wrap: anywhere;
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        padding: 24px 16px;
+      }
+
+      h1 {
+        font-size: 1.75rem;
+      }
+
+      .box {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <nav class="language-switcher" aria-label="Language / اللغة / שפה">
+    <a href="#english" data-language="en" lang="en">English</a>
+    <a href="#arabic" data-language="ar" lang="ar">العربية</a>
+    <a href="#hebrew" data-language="he" lang="he">עברית</a>
+  </nav>
+
+  <!-- English -->
+  <section id="english" class="ltr" lang="en" dir="ltr">
+
+    <h1>Arcadia - Account Deletion Request</h1>
+
+    <p>
+      This page allows Arcadia users to request deletion of their account
+      and associated personal data.
+    </p>
+
+    <div class="box">
+      <h2>How to Request Account Deletion</h2>
+
+      <ol>
+        <li>Send an email to
+          <a
+            class="email"
+            href="mailto:Arcadiaprime700@gmail.com?subject=Arcadia%20Account%20Deletion%20Request"
+          >
+            Arcadiaprime700@gmail.com
+          </a>
+        </li>
+
+        <li>Use the subject:
+          <strong>Arcadia Account Deletion Request</strong>
+        </li>
+
+        <li>Include the email address or phone number associated with your
+          Arcadia account.</li>
+      </ol>
+    </div>
+
+    <h2>What Data Will Be Deleted?</h2>
+
+    <p>
+      When your account deletion request is verified, we will delete or
+      anonymize the personal information associated with your account,
+      including:
+    </p>
+
+    <ul>
+      <li>Account information</li>
+      <li>Name and contact information</li>
+      <li>Account-related profile information</li>
+      <li>Service-related information associated with your account</li>
+    </ul>
+
+    <h2>Data Retention</h2>
+
+    <p>
+      Some information may be retained when required by law, for legal
+      obligations, fraud prevention, security, dispute resolution, or
+      legitimate business purposes. Such information will be retained only
+      for the period required for those purposes and will be securely
+      deleted when no longer required.
+    </p>
+
+    <h2>Processing Time</h2>
+
+    <p>
+      Account deletion requests are normally processed within 30 days after
+      the request has been verified.
+    </p>
+
+    <h2>Contact</h2>
+
+    <p>
+      For questions regarding account deletion, contact:
+    </p>
+
+    <p>
+      <a
+        class="email"
+        href="mailto:Arcadiaprime700@gmail.com?subject=Arcadia%20Account%20Deletion%20Request"
+      >
+        Arcadiaprime700@gmail.com
+      </a>
+    </p>
+
+  </section>
+
+  <!-- Arabic -->
+  <section id="arabic" class="rtl" lang="ar" dir="rtl">
+
+    <h1>Arcadia - طلب حذف الحساب</h1>
+
+    <p>
+      تتيح هذه الصفحة لمستخدمي تطبيق Arcadia طلب حذف حسابهم والبيانات
+      الشخصية المرتبطة به.
+    </p>
+
+    <div class="box">
+
+      <h2>كيفية طلب حذف الحساب</h2>
+
+      <ol>
+        <li>
+          أرسل بريدًا إلكترونيًا إلى:
+          <a
+            class="email"
+            href="mailto:Arcadiaprime700@gmail.com?subject=Arcadia%20Account%20Deletion%20Request"
+          >
+            Arcadiaprime700@gmail.com
+          </a>
+        </li>
+
+        <li>
+          استخدم عنوان البريد:
+          <strong>Arcadia Account Deletion Request</strong>
+        </li>
+
+        <li>
+          اذكر عنوان البريد الإلكتروني أو رقم الهاتف المرتبط بحسابك
+          في Arcadia.
+        </li>
+      </ol>
+
+    </div>
+
+    <h2>ما البيانات التي سيتم حذفها؟</h2>
+
+    <p>
+      بعد التحقق من طلب حذف الحساب، سيتم حذف أو إخفاء البيانات الشخصية
+      المرتبطة بحساب المستخدم، بما في ذلك:
+    </p>
+
+    <ul>
+      <li>معلومات الحساب</li>
+      <li>الاسم ومعلومات الاتصال</li>
+      <li>معلومات الملف الشخصي المرتبطة بالحساب</li>
+      <li>معلومات الخدمات المرتبطة بالحساب</li>
+    </ul>
+
+    <h2>البيانات التي قد يتم الاحتفاظ بها</h2>
+
+    <p>
+      قد نحتفظ ببعض البيانات عندما يكون ذلك مطلوبًا بموجب القانون أو
+      للالتزامات القانونية أو منع الاحتيال أو لأسباب أمنية أو لحل النزاعات
+      أو لأغراض تجارية مشروعة. سيتم الاحتفاظ بهذه البيانات فقط للمدة
+      المطلوبة لهذه الأغراض، ثم حذفها بشكل آمن عندما لا تعود هناك حاجة إليها.
+    </p>
+
+    <h2>مدة معالجة الطلب</h2>
+
+    <p>
+      تتم معالجة طلبات حذف الحساب عادةً خلال 30 يومًا من تاريخ التحقق
+      من الطلب.
+    </p>
+
+    <h2>التواصل معنا</h2>
+
+    <p>
+      لأي أسئلة متعلقة بحذف الحساب، يمكنك التواصل معنا عبر:
+    </p>
+
+    <p>
+      <a
+        class="email"
+        href="mailto:Arcadiaprime700@gmail.com?subject=Arcadia%20Account%20Deletion%20Request"
+      >
+        Arcadiaprime700@gmail.com
+      </a>
+    </p>
+
+  </section>
+
+  <!-- Hebrew -->
+  <section id="hebrew" class="rtl" lang="he" dir="rtl">
+
+    <h1>Arcadia - בקשה למחיקת חשבון</h1>
+
+    <p>
+      דף זה מאפשר למשתמשי Arcadia לבקש את מחיקת החשבון שלהם
+      ואת הנתונים האישיים המשויכים אליו.
+    </p>
+
+    <div class="box">
+      <h2>כיצד לבקש מחיקת חשבון</h2>
+
+      <ol>
+        <li>
+          שלחו דוא״ל אל:
+          <a
+            class="email"
+            href="mailto:Arcadiaprime700@gmail.com?subject=Arcadia%20Account%20Deletion%20Request"
+          >
+            Arcadiaprime700@gmail.com
+          </a>
+        </li>
+
+        <li>
+          השתמשו בנושא:
+          <strong>Arcadia Account Deletion Request</strong>
+        </li>
+
+        <li>
+          ציינו את כתובת הדוא״ל או מספר הטלפון המשויכים
+          לחשבון Arcadia שלכם.
+        </li>
+      </ol>
+    </div>
+
+    <h2>אילו נתונים יימחקו?</h2>
+
+    <p>
+      לאחר אימות הבקשה למחיקת החשבון, נמחק או נהפוך לאנונימיים
+      את הנתונים האישיים המשויכים לחשבון, לרבות:
+    </p>
+
+    <ul>
+      <li>פרטי החשבון</li>
+      <li>שם ופרטי התקשרות</li>
+      <li>פרטי הפרופיל המשויכים לחשבון</li>
+      <li>מידע על שירותים המשויך לחשבון</li>
+    </ul>
+
+    <h2>שמירת נתונים</h2>
+
+    <p>
+      ייתכן שנשמור מידע מסוים כאשר הדבר נדרש על פי חוק, לצורך
+      עמידה בחובות משפטיות, מניעת הונאה, אבטחה, יישוב מחלוקות
+      או מטרות עסקיות לגיטימיות. מידע זה יישמר רק למשך התקופה
+      הנדרשת למטרות אלה ויימחק באופן מאובטח כאשר לא יהיה בו עוד צורך.
+    </p>
+
+    <h2>זמן הטיפול</h2>
+
+    <p>
+      בקשות למחיקת חשבון מטופלות בדרך כלל בתוך 30 יום
+      לאחר אימות הבקשה.
+    </p>
+
+    <h2>יצירת קשר</h2>
+
+    <p>
+      לשאלות בנושא מחיקת חשבון, ניתן ליצור איתנו קשר בכתובת:
+    </p>
+
+    <p>
+      <a
+        class="email"
+        href="mailto:Arcadiaprime700@gmail.com?subject=Arcadia%20Account%20Deletion%20Request"
+      >
+        Arcadiaprime700@gmail.com
+      </a>
+    </p>
+
+  </section>
+
+</div>
+
+<script>
+  (function () {
+    var root = document.documentElement;
+    var languageLinks = document.querySelectorAll("[data-language]");
+    var titles = {
+      en: "Arcadia - Account Deletion",
+      ar: "Arcadia - طلب حذف الحساب",
+      he: "Arcadia - בקשה למחיקת חשבון"
+    };
+    var descriptions = {
+      en: "Request deletion of your Arcadia account and associated personal data.",
+      ar: "اطلب حذف حسابك في Arcadia والبيانات الشخصية المرتبطة به.",
+      he: "בקשו למחוק את חשבון Arcadia שלכם ואת הנתונים האישיים המשויכים אליו."
+    };
+    var hashes = {
+      en: "#english",
+      ar: "#arabic",
+      he: "#hebrew"
+    };
+
+    function setLanguage(language, persist) {
+      root.dataset.language = language;
+      root.lang = language;
+      root.dir = language === "ar" || language === "he" ? "rtl" : "ltr";
+      document.title = titles[language];
+      document
+        .querySelector('meta[name="description"]')
+        .setAttribute("content", descriptions[language]);
+
+      languageLinks.forEach(function (link) {
+        var active = link.dataset.language === language;
+
+        if (active) {
+          link.setAttribute("aria-current", "page");
+        } else {
+          link.removeAttribute("aria-current");
+        }
+      });
+
+      if (persist) {
+        try {
+          localStorage.setItem("arcadia-deletion-language", language);
+        } catch (error) {
+          // The selector still works when browser storage is unavailable.
+        }
+      }
+    }
+
+    languageLinks.forEach(function (link) {
+      link.addEventListener("click", function (event) {
+        event.preventDefault();
+
+        var language = link.dataset.language;
+        setLanguage(language, true);
+        history.replaceState(
+          null,
+          "",
+          hashes[language]
+        );
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    });
+
+    window.addEventListener("hashchange", function () {
+      if (location.hash === "#arabic") {
+        setLanguage("ar", true);
+      } else if (location.hash === "#english") {
+        setLanguage("en", true);
+      } else if (location.hash === "#hebrew") {
+        setLanguage("he", true);
+      }
+    });
+
+    setLanguage(
+      ["ar", "en", "he"].includes(root.dataset.language)
+        ? root.dataset.language
+        : "en",
+      false
+    );
+  })();
+</script>
+
+</body>
+</html>
